@@ -1,0 +1,1 @@
+﻿public sealed record GetCurrentUserQuerie(string userId) : IRequest<ResultT<GetUsersDTO>>;

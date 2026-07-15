@@ -1,3 +1,8 @@
 <Solution>
+  <Project Path="Attendance/Attendance.csproj" Id="82c502dc-8cfc-4e20-8086-6905e18ea6f3" />
+  <Project Path="Employee/Employee.csproj" Id="fff84c7b-b909-42e6-9f26-c56f93e0fea6" />
   <Project Path="ERP_Hr/ERP_Hr.csproj" />
+  <Project Path="Identity/Identity.csproj" Id="a230b03d-4bb5-46ca-bef8-d23b1d098e57" />
+  <Project Path="Kernel/Kernel.csproj" Id="4f3df003-768c-433e-b25d-9c59b37947c1" />
+  <Project Path="TenantServisce/TenantServisce.csproj" Id="0ac3c1c9-1c27-45c3-821e-275280aeaf80" />
 </Solution>

@@ -1,0 +1,16 @@
+﻿global using Identity.Applications.Interfaces;
+global using Identity.Applications.Options;
+global using Identity.Domain.Entities;
+global using Identity.Domain.Constants;
+global using Identity.Infrastructure.Email_Sender;
+global using Identity.Infrastructure.Persistence;
+global using Identity.Infrastructure.Authentication;
+global using Identity.Infrastructure.UnitOfWork;
+global using Identity.Infrastructure.Reposatory;
+global using Kernel.SharedKernel.Results;
+global using Kernel.SharedKernel.Entities;
+global using Kernel.AspNetCore.Extensions;
+global using MediatR;
+global using FluentValidation;
+global using Identity.Applications.CQRS.Commands.Register;
+global using Identity.Applications.DTOs;

@@ -1,0 +1,1 @@
+﻿public sealed record ValidateOtpCommand(string otp, string userId):IRequest<ResultT<ValidatOtpDto>>;

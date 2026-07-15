@@ -1,0 +1,16 @@
+﻿global using TenantServisce.Domain.Entities;
+global using Kernel.SharedKernel.Entities;
+global using Kernel.SharedKernel.Results;
+global using Kernel.AspNetCore.Extensions;
+global using TenantServisce.Application.CQRS.Commend.CreateTenant;
+global using TenantServisce.Application.Interfaces.IReposatories;
+global using TenantServisce.Application.Interfaces.UnitOfWork;
+global using TenantServisce.Infrastructure.Reposatories;
+global using TenantServisce.Infrastructure.UnitOfWork;
+global using TenantServisce.Application.DTOs.Queries;
+global using MediatR;
+global using FluentValidation;
+global using TenantServisce.APi.Exceptions; 
+global using TenantServisce.Application.CQRS.Commend.DeleteTenant;
+global using TenantServisce.Applications.CQRS.Commands.CreateTenant;
+global using TenantServisce.Infrastructure.Persistence;

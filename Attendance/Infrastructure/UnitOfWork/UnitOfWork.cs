@@ -1,0 +1,38 @@
+﻿namespace Attendance.Infrastructure.UnitOfWork
+{
+    public class UnitOfWork : IUnitOfWork
+    {
+        private readonly AttendanceDBContext _dBContext;
+
+        public UnitOfWork(AttendanceDBContext dBContext,
+            IReposatory<Attendances> AttendancesReposatory,
+            IReposatory<Shift> ShiftReposatory,
+            IReposatory<ShiftAssignment> ShiftAssignmentReposatory,
+            IReposatory<Weekend> WeekendReposatory,
+            IReposatory<Holiday> HolidayReposatory)
+        {
+            _dBContext = dBContext;
+            this.Attendancesreposatory = AttendancesReposatory;
+            this.ShiftReposatory = ShiftReposatory;
+            this.ShiftAssignmentReposatory = ShiftAssignmentReposatory;
+            this.WeekendReposatory = WeekendReposatory;
+            this.HolidayReposatory = HolidayReposatory;
+        }
+
+        public IReposatory<Attendances> Attendancesreposatory { get; }
+        public IReposatory<Shift> ShiftReposatory { get; }
+        public IReposatory<ShiftAssignment> ShiftAssignmentReposatory { get; }
+        public IReposatory<Weekend> WeekendReposatory { get; }
+        public IReposatory<Holiday> HolidayReposatory { get; }
+
+        public void Dispose()
+        {
+            _dBContext.Dispose();
+        }
+
+        public async Task CommiteAsync(CancellationToken cancellationToken)
+        {
+            await _dBContext.SaveChangesAsync(cancellationToken);
+        }
+    }
+}

@@ -1,0 +1,12 @@
+﻿global using Kernel.SharedKernel.Entities;
+global using Attendance.Domain.Enums;
+global using Attendance.Domain.Entities;
+global using Microsoft.EntityFrameworkCore;
+global using Attendance.Application.Interface;
+global using Attendance.Infrastructure.Persistence;
+global using Attendance.Infrastructure.Reposatories;
+global using Attendance.Infrastructure.UnitOfWork;
+global using MediatR;
+global using Kernel.SharedKernel.Results;
+global using FluentValidation;
+global using Attendance.Application.Option;
