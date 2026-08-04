@@ -1,6 +1,6 @@
 ﻿namespace Attendance.Application.CQRS.Command.ShiftCommand.UpdateShift
 {
-    public sealed record DeactiveShiftCommand(Guid ShiftId,
+    public sealed record UpdateShiftCommand(Guid ShiftId,
         string? Name,
         TimeOnly? StartTime,
         TimeOnly? EndTime,

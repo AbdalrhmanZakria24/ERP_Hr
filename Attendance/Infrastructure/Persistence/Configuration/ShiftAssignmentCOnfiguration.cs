@@ -2,9 +2,9 @@
 
 namespace Attendance.Infrastructure.Persistence.Configuration
 {
-    public class ShiftAssignmentCOnfiguration : IEntityTypeConfiguration<ShiftAssignment>
+    public class ShiftAssignmentCOnfiguration : IEntityTypeConfiguration<Attendance.Domain.Entities.ShiftAssignment>
     {
-        public void Configure(EntityTypeBuilder<ShiftAssignment> builder)
+        public void Configure(EntityTypeBuilder<Attendance.Domain.Entities.ShiftAssignment> builder)
         {
             builder.HasKey(x => x.Id);
 

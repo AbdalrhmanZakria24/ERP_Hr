@@ -1,8 +1,8 @@
 ﻿namespace Attendance.Application.CQRS.Command.ShiftCommand.UpdateShift
 {
-    public class DeactiveShiftValidator :AbstractValidator<DeactiveShiftCommand>
+    public class UpdateShiftValidator :AbstractValidator<UpdateShiftCommand>
     {
-        public DeactiveShiftValidator()
+        public UpdateShiftValidator()
         {
             RuleFor(c => c.Name)
                 .MaximumLength(100);

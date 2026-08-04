@@ -1,4 +1,6 @@
-﻿namespace Employee
+﻿using Employee.Infrastructure.Events;
+
+namespace Employee
 {
     public static class AppConfiguration
     {
@@ -12,6 +14,7 @@
 
             //service
             services.AddScoped<ICurrentUserService, CurrentUserService>();
+            services.AddScoped<IDomainEventDispatcher, DomainEventDispatcher>();
             
 
             //UnitOfWork

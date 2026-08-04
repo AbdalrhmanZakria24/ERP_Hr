@@ -1,6 +1,6 @@
 ﻿namespace Attendance.Application.CQRS.Command.ShiftCommand.CreateShift
 {
-    public class UpdateShiftValidator :AbstractValidator<UpdateShiftCommand>
+    public class UpdateShiftValidator :AbstractValidator<CreateShiftCommand>
     {
         public UpdateShiftValidator()
         {

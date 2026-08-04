@@ -1,11 +1,11 @@
 ﻿namespace Attendance.Application.CQRS.Command.ShiftCommand.UpdateShift
 {
-    public class DeactiveShiftCommandHandler : BaseHandler, IRequestHandler<DeactiveShiftCommand, ResultT<Guid>>
+    public class UpdateShiftCommandHandler : BaseHandler, IRequestHandler<UpdateShiftCommand, ResultT<Guid>>
     {
-        public DeactiveShiftCommandHandler(ICurrentUser currentUser, IUnitOfWork unitOfWork) : base(currentUser, unitOfWork)
+        public UpdateShiftCommandHandler(ICurrentUser currentUser, IUnitOfWork unitOfWork) : base(currentUser, unitOfWork)
         {
         }
-        public async Task<ResultT<Guid>> Handle(DeactiveShiftCommand request, CancellationToken cancellationToken)
+        public async Task<ResultT<Guid>> Handle(UpdateShiftCommand request, CancellationToken cancellationToken)
         {
             var exists = (await _unitOfWork.ShiftReposatory
                 .GetAsEnumerable(x => x.TenantId == TenantId &&x.Name == request.Name &&x.PublicId != request.ShiftId)).Any();

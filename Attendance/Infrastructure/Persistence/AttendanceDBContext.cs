@@ -7,8 +7,8 @@
         }
 
         public DbSet<Attendances> attendances { get; set; }
-        public DbSet<Shift> shifts { get; set; }
-        public DbSet<ShiftAssignment> shiftAssignments { get; set; }
+        public DbSet<Domain.Entities.Shift> shifts { get; set; }
+        public DbSet<Attendance.Domain.Entities.ShiftAssignment> shiftAssignments { get; set; }
         public DbSet<Holiday> holidays { get; set; }
         public DbSet<Weekend> weekends { get; set; }
 

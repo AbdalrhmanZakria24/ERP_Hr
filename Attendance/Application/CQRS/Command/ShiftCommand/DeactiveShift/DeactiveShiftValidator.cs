@@ -1,8 +1,8 @@
 ﻿namespace Attendance.Application.CQRS.Command.ShiftCommand.DeactiveShift
 {
-    public class DeactiveShiftValidator :AbstractValidator<DeactiveShiftCommand>
+    public class ActiveShiftValidator :AbstractValidator<DeactiveShiftCommand>
     {
-        public DeactiveShiftValidator()
+        public ActiveShiftValidator()
         {
             RuleFor(c => c.ShiftId)
                 .NotEmpty();

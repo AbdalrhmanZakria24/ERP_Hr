@@ -35,3 +35,5 @@ global using Employee.Application.CQRS.Command.Branch.DeactiveBranch;
 global using Employee.Application.CQRS.Command.Employee.DeactivateEmployee;
 global using Employee.Application.CQRS.Command.Employee.UpdateEmployee;
 global using Employee.Application.CQRS.Queiry.Employee.GetAll;
+global using BuildingBlocks.Messaging.Contracts.Employee.CreateEmployee;
+global using BuildingBlocks.Messaging.DependencyInjection;

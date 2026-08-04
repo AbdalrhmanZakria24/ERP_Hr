@@ -1,3 +1,4 @@
+
 using Employee.API.Exceptions;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
@@ -22,6 +23,9 @@ namespace Employee
                     builder.Configuration.GetConnectionString("EmployeeConnection")
                     );
             });
+
+            //RabbitMQ
+            builder.Services.AddMessaging(builder.Configuration);
 
             //Service
             builder.Services.RgisterConfg();

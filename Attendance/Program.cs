@@ -1,7 +1,4 @@
-
-using Attendance.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
-
+using Scalar.AspNetCore;
 namespace Attendance
 {
     public class Program
@@ -19,6 +16,8 @@ namespace Attendance
             //Config
             builder.Services.RigesterConfig();
 
+            //JWT
+            builder.Services.AddJwtAuthentication(builder.Configuration);
 
             //DBContext
             builder.Services.AddDbContext<AttendanceDBContext>(option =>
@@ -28,16 +27,29 @@ namespace Attendance
                     );
             });
 
+            //MediateR
+            builder.Services.AddMediatR(cfg =>
+            {
+                cfg.RegisterServicesFromAssemblies(typeof(UpdateAttendanceCommand).Assembly);
+                cfg.AddOpenBehavior(typeof(ValidationBehavior<,>));
+            });
+
+            //Fluent validation
+            builder.Services.AddValidatorsFromAssembly(typeof(UpdateAttendanceCommandValidator).Assembly);
+
+            
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
+                app.MapScalarApiReference();
             }
 
             app.UseHttpsRedirection();
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
 

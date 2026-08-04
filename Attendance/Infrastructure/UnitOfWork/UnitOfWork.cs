@@ -6,8 +6,8 @@
 
         public UnitOfWork(AttendanceDBContext dBContext,
             IReposatory<Attendances> AttendancesReposatory,
-            IReposatory<Shift> ShiftReposatory,
-            IReposatory<ShiftAssignment> ShiftAssignmentReposatory,
+            IReposatory<Domain.Entities.Shift> ShiftReposatory,
+            IReposatory<Attendance.Domain.Entities.ShiftAssignment> ShiftAssignmentReposatory,
             IReposatory<Weekend> WeekendReposatory,
             IReposatory<Holiday> HolidayReposatory)
         {
@@ -20,8 +20,8 @@
         }
 
         public IReposatory<Attendances> Attendancesreposatory { get; }
-        public IReposatory<Shift> ShiftReposatory { get; }
-        public IReposatory<ShiftAssignment> ShiftAssignmentReposatory { get; }
+        public IReposatory<Domain.Entities.Shift> ShiftReposatory { get; }
+        public IReposatory<Attendance.Domain.Entities.ShiftAssignment> ShiftAssignmentReposatory { get; }
         public IReposatory<Weekend> WeekendReposatory { get; }
         public IReposatory<Holiday> HolidayReposatory { get; }
 

@@ -5,6 +5,7 @@
         Present,
         Absent,
         Leave,
+        Completed,
         Holiday,
         Weekend,
         MissingCheckOut,

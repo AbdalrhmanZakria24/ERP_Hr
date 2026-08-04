@@ -44,6 +44,7 @@
             EmploymentType = employmentType;
             TenantId = tenantId;
             EmployeeCode = $"EMP-{Guid.NewGuid().ToString("N").Substring(0, 8).ToUpper()}";
+            RaiseDomainEvent(new EmployeeCreatedDomainEvent(PublicId,TenantId,FirstName,LastName));
 
         }
 
@@ -64,5 +65,6 @@
         public void ChangePosition(int positionId)=> PositionId = positionId;
         public void ChangeBranch(int branchId)=> BranchId = branchId;
         public void ChangeEmail(string email)=> Email = email;
+
     }
 }

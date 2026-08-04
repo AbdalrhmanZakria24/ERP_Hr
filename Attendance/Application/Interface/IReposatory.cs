@@ -8,7 +8,7 @@ namespace Attendance.Application.Interface
         public void Remove(T entity);
         public void Update(T entity);
 
-        public Task<IQueryable<T>> GetAsQueryable(
+        public IQueryable<T> GetAsQueryable(
            Expression<Func<T, bool>>? expression = null,
            Expression<Func<T, object>>[]? include = null,
            bool Tracking = true,

@@ -23,7 +23,7 @@ namespace Attendance.Infrastructure.Reposatories
         public void Update(T entity) => _dbset.Update(entity);
         public void Remove(T entity) => _dbset.Remove(entity);
 
-        public async Task<IQueryable<T>> GetAsQueryable(
+        public  IQueryable<T> GetAsQueryable(
             Expression<Func<T, bool>>? expression = null,
             Expression<Func<T, object>>[]? include = null,
             bool Tracking = true,

@@ -14,6 +14,10 @@
             BreakMinutes = breakMinutes;
             IsNightShift = isNightShift;
             TenantId = tenantId;
+
+            if (!IsNightShift && EndTime <= StartTime)
+                throw new InvalidOperationException(
+                    "End time must be after start time for day shifts.");
         }
 
         public void Update(string? name, TimeOnly? startTime, TimeOnly? endTime, int? gracePeriodMinutes, int? breakMinutes, bool? isNightShift)
@@ -47,5 +51,6 @@
         public ICollection<ShiftAssignment> Assignments { get; set; } = default!;
 
         public void Deactive() => IsActive = false;
+        public void Active() => IsActive = true;
     }
 }
