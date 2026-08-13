@@ -3,13 +3,15 @@
     public class UnitOfWork : IUnitOfWork
     {
         private readonly AttendanceDBContext _dBContext;
+        private readonly IDomainEventDispatcher _domainEvent;
 
         public UnitOfWork(AttendanceDBContext dBContext,
             IReposatory<Attendances> AttendancesReposatory,
             IReposatory<Domain.Entities.Shift> ShiftReposatory,
             IReposatory<Attendance.Domain.Entities.ShiftAssignment> ShiftAssignmentReposatory,
             IReposatory<Weekend> WeekendReposatory,
-            IReposatory<Holiday> HolidayReposatory)
+            IReposatory<Holiday> HolidayReposatory,
+            IDomainEventDispatcher domainEvent)
         {
             _dBContext = dBContext;
             this.Attendancesreposatory = AttendancesReposatory;
@@ -17,6 +19,7 @@
             this.ShiftAssignmentReposatory = ShiftAssignmentReposatory;
             this.WeekendReposatory = WeekendReposatory;
             this.HolidayReposatory = HolidayReposatory;
+            _domainEvent = domainEvent;
         }
 
         public IReposatory<Attendances> Attendancesreposatory { get; }
@@ -33,6 +36,7 @@
         public async Task CommiteAsync(CancellationToken cancellationToken)
         {
             await _dBContext.SaveChangesAsync(cancellationToken);
+            await _domainEvent.DispatchAsync(_dBContext);
         }
     }
 }

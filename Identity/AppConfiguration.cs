@@ -20,6 +20,7 @@
             //Reposatoty
             services.AddScoped<IReposatory<RefreshToken>  , Reposatory<RefreshToken>>();
             services.AddScoped<IReposatory<ApplicationUserOtp>  , Reposatory<ApplicationUserOtp>>();
+            services.AddScoped<IReposatory<TenantReference>  , Reposatory<TenantReference>>();
 
             //Claint option
             services.Configure<ClientAppOptions>(

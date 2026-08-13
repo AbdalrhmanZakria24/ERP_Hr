@@ -47,6 +47,11 @@ global using Attendance.Application.CQRS.Command.AttendancesCommand.CheckOut;
 global using Attendance.Application.CQRS.Command.AttendancesCommand.UpdateAttendance;
 global using Attendance.Application.CQRS.Query.AttendanceQuey.FilterAndPaginationAttendance;
 global using Attendance.Application.CQRS.Query.AttendanceQuey.GetOneAttendance;
+global using Attendance.Domain.Events;
+global using BuildingBlocks.Messaging.Abstractions;
+global using BuildingBlocks.Messaging.Contracts.Employee.CheckIn;
+global using BuildingBlocks.Messaging.Contracts.Employee.CheckOut;
+
 
 
 

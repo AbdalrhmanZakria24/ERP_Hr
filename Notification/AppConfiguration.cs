@@ -15,7 +15,7 @@
             //servic
             services.AddScoped<ICurrentUser, CurrentUser>();
             services.AddScoped<INotificationSender, NotificationSender>();
-            services.AddScoped<IUserIdProvider, UserIdProvider>();
+            services.AddSingleton<IUserIdProvider, UserIdProvider>();
             services.AddHttpContextAccessor();
 
             //SignalR

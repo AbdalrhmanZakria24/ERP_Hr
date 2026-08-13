@@ -1,4 +1,6 @@
-﻿namespace Attendance
+﻿using Attendance.Infrastructure.Events;
+
+namespace Attendance
 {
     public static class AppConfiguratrion
     {
@@ -24,8 +26,9 @@
             //Services
             services.AddScoped<ICurrentUser, CurrentUser>();
             services.AddHttpContextAccessor();
+            services.AddScoped<IDomainEventDispatcher, DomainEventDispatcher>();
 
-            
+
         }
     }
 }

@@ -5,5 +5,6 @@
         string message,
         NotificationType type,
         NotificationChannel channel,
-        Guid? referenceId) : IRequest<ResultT<Guid>>;
+        Guid? referenceId,
+        Guid tenantId) : IRequest<ResultT<Guid>>;
 }

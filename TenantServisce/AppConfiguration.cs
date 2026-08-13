@@ -10,6 +10,9 @@
 
             //UnitOfWork
             service.AddScoped<IUnitOfWork, UnitOfWork>();
+
+            //Events
+            service.AddScoped<IDomainEventDispatcher, DomainEventDispatcher>();
            
         }
     }

@@ -1,4 +1,6 @@
-﻿namespace Attendance.Domain.Entities
+﻿using Attendance.Domain.Events;
+
+namespace Attendance.Domain.Entities
 {
     public class Attendances : AuditableEntity
     {
@@ -6,8 +8,10 @@
         {
 
         }
-        public Attendances(Guid employeeId, int shiftId, Guid tenantId, DateOnly attendanceDate, DateTime? checkIn, DateTime? checkOut, TimeOnly startTime, TimeOnly endTime,
-            int breakMinutes, int gracePeriodMinutes, AttendanceStatus status, string? notes, string? deviceId)
+        public Attendances(Guid employeeId, int shiftId, Guid tenantId, DateOnly attendanceDate,
+            DateTime? checkIn,DateTime? checkOut, TimeOnly startTime, TimeOnly endTime,
+            int breakMinutes, int gracePeriodMinutes, AttendanceStatus status, string? notes,
+            string? deviceId)
         {
             EmployeeId = employeeId;
             ShiftId = shiftId;
@@ -25,6 +29,14 @@
             Status = status;
             Notes = notes;
             DeviceId = deviceId;
+
+            if(checkIn is not null)
+            {
+                RaiseDomainEvent(new CheckInDmainEvent(employeeId,
+                    checkIn,
+                    shiftId,
+                    tenantId));
+            }
         }
        
         public Guid EmployeeId { get; private set; }
@@ -120,6 +132,24 @@
             {
                 CalculateAttendance();
             }
+        }
+
+        public void CompleteAttendance(DateTime checkOut)
+        {
+            CheckOut = checkOut;
+            Status = AttendanceStatus.Completed;
+
+            CalculateAttendance();
+
+            RaiseDomainEvent(new CheckOutDomainEvent(
+                EmployeeId,
+                TenantId,
+                ShiftId,
+                CheckOut!.Value,
+                WorkedMinutes,
+                LateMinutes,
+                OvertimeMinutes,
+                EarlyLeaveMinutes));
         }
     }
 }

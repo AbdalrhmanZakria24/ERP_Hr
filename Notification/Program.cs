@@ -26,7 +26,22 @@ namespace Notification
 
             //RabbitMQ
             builder.Services.AddMessaging(builder.Configuration);
+
+            //Cansumer
             builder.Services.AddHostedService<RabbitMqConsumer>();
+            builder.Services.AddHostedService<CheckInConsumer>();
+            builder.Services.AddHostedService<CheckOutConsumer>();
+
+            //MediateR
+            builder.Services.AddMediatR(cfg =>
+            {
+                cfg.RegisterServicesFromAssembly(
+                    typeof(CreateNotificationCommand).Assembly);
+            });
+
+            //FluentValidation
+
+            builder.Services.AddValidatorsFromAssembly(typeof(CreateNotificationCommandValidator).Assembly);
 
             //JWT
             builder.Services.AddJwtAuthentication(builder.Configuration);

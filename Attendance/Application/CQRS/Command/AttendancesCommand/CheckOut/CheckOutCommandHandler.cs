@@ -27,9 +27,7 @@ namespace Attendance.Application.CQRS.Command.AttendancesCommand.CheckOut
             if (attendance is null)
                 return ResultT<CheckOutResponse>.Failure(new Error("CheckOut.notFound", "Check in first", ErrorType.NotFound));
 
-            attendance.AssignmentCheckOut(DateTime.UtcNow);
-            attendance.CalculateAttendance();
-            attendance.AssignmentStatus(AttendanceStatus.Completed);
+            attendance.CompleteAttendance(DateTime.UtcNow);
             await _unitOfWork.CommiteAsync(cancellationToken);
 
             var response = new CheckOutResponse(attendance.CheckIn,attendance.CheckOut,attendance.GracePeriodMinutes,

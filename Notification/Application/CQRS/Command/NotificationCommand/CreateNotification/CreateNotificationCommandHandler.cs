@@ -2,14 +2,16 @@
 
 namespace Notification.Application.CQRS.Command.NotificationCommand.CreateNotification
 {
-    public class CreateNotificationCommandHandler : BaseHandler,IRequestHandler<CreateNotificationCommand, ResultT<Guid>>
+    public class CreateNotificationCommandHandler : IRequestHandler<CreateNotificationCommand, ResultT<Guid>>
     {
+        private readonly IUnitOfWork _unitOfWork;
         private readonly INotificationSender _notificationSender;
 
-        public CreateNotificationCommandHandler(ICurrentUser currentUser,
+        public CreateNotificationCommandHandler(
             IUnitOfWork unitOfWork,
-            INotificationSender notificationSender) : base(currentUser, unitOfWork)
+            INotificationSender notificationSender)
         {
+            _unitOfWork = unitOfWork;
             _notificationSender = notificationSender;
         }
 
@@ -19,7 +21,7 @@ namespace Notification.Application.CQRS.Command.NotificationCommand.CreateNotifi
             {
                 var exists = await _unitOfWork.NotificationsResposatory.GetAsEnumerable(
                     x =>
-                        x.TenantId == _currentUser.TenantId &&
+                        x.TenantId == request.tenantId &&
                         x.ReceiverId == request.receiverId &&
                         x.Type == request.type &&
                         x.ReferenceId == request.referenceId);
@@ -35,7 +37,7 @@ namespace Notification.Application.CQRS.Command.NotificationCommand.CreateNotifi
                 request.message,
                 request.type,
                 request.channel,
-                TenantId);
+                request.tenantId);
 
             if (request.referenceId.HasValue)
             {

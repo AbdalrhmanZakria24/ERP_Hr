@@ -37,3 +37,4 @@ global using Employee.Application.CQRS.Command.Employee.UpdateEmployee;
 global using Employee.Application.CQRS.Queiry.Employee.GetAll;
 global using BuildingBlocks.Messaging.Contracts.Employee.CreateEmployee;
 global using BuildingBlocks.Messaging.DependencyInjection;
+global using Kernel.SharedKernel.Events;

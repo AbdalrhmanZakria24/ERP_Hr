@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 namespace Attendance.API.Controller
 {
-    [Route("api/[controller]")]
+    [Route("api/Attendance/[controller]")]
     [ApiController]
     [Authorize]
     public class ShiftController : ApiBaseController

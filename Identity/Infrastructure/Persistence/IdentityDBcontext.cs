@@ -1,21 +1,22 @@
-﻿    using Identity.Domain.Entities;
-    using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-    using Microsoft.EntityFrameworkCore;
+﻿using Identity.Domain.Entities;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 
-    namespace Identity.Infrastructure.Persistence
+namespace Identity.Infrastructure.Persistence
+{
+    public class IdentityDBcontext : IdentityDbContext<ApplicationUser, ApplicationRole, string>
     {
-        public class IdentityDBcontext : IdentityDbContext<ApplicationUser,ApplicationRole,string>
+        public IdentityDBcontext(DbContextOptions<IdentityDBcontext> options) : base(options)
         {
-            public IdentityDBcontext(DbContextOptions<IdentityDBcontext> options):base(options)
-            {
-            }
-            public DbSet<RefreshToken> refreshTokens { get; set; }
-            public DbSet<ApplicationUserOtp> ApplicationUserOtps { get; set; }
+        }
+        public DbSet<RefreshToken> refreshTokens { get; set; }
+        public DbSet<ApplicationUserOtp> ApplicationUserOtps { get; set; }
+        public DbSet<TenantReference> TenantReferences { get; set; }
 
-            protected override void OnModelCreating(ModelBuilder modelBuilder)
-            {
-                base.OnModelCreating(modelBuilder);
-                modelBuilder.ApplyConfigurationsFromAssembly(typeof(IdentityDBcontext).Assembly);
-            }
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(IdentityDBcontext).Assembly);
         }
     }
+}

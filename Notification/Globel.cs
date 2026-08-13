@@ -18,6 +18,9 @@ global using System.Text.Json;
 global using BuildingBlocks.Messaging.DependencyInjection;
 global using Notification.API.Hubs;
 global using Microsoft.AspNetCore.SignalR;
+global using BuildingBlocks.Messaging.Contracts.Employee.CheckOut;
+global using Notification.Application.CQRS.Command.NotificationCommand.CreateNotification;
+global using BuildingBlocks.Messaging.Contracts.Employee.CheckIn;
 
 
 

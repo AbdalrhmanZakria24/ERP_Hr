@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Identity.Apis.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/Account/[controller]")]
     [ApiController]
     public class AccountController : ApiControllerBase
     {
@@ -20,13 +20,13 @@ namespace Identity.Apis.Controllers
             return this.ToActionResult<GetUsersDTO>(result);
         }
 
-        [HttpPost("register/{tenantId:Guid}")]
-        public async Task<IActionResult> Register([FromBody] RegisterDto Dto, [FromRoute] Guid tenantId)
+        [HttpPost("register")]
+        public async Task<IActionResult> Register([FromBody] RegisterCommand Dto)
         {
-            var register =
-                new RegisterCommand(tenantId, Dto.firstName, Dto.middleName, Dto.lastName, Dto.email, Dto.userName, Dto.Password, Dto.confirmPassword);
+            //var register =
+            //    new RegisterCommand(Dto.code, Dto.firstName, Dto.middleName, Dto.lastName, Dto.email, Dto.userName, Dto.Password, Dto.confirmPassword);
 
-            var result = await _mediator.Send(register);
+            var result = await _mediator.Send(Dto);
 
             return this.ToActionResult<string>(result);
         }

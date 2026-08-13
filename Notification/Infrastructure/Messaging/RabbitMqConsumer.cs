@@ -55,9 +55,10 @@ namespace Notification.Infrastructure.Messaging
                         receiverId: @event.EmployeeId,
                         title: "Employee Created",
                         message: $"Welcome {@event.FirstName} {@event.LastName}",
-                        type: NotificationType.Account,
+                        type: NotificationType.Attendance,
                         channel: NotificationChannel.InApp,
-                        referenceId: @event.EmployeeId),
+                        referenceId: @event.EmployeeId,
+                        tenantId: @event.TenantId),
                     stoppingToken);
             };
 

@@ -1,4 +1,6 @@
-﻿namespace TenantServisce.Domain.Entities
+﻿using TenantServisce.Domain.Events;
+
+namespace TenantServisce.Domain.Entities
 {
     public class Tenant : AuditableEntity
     {
@@ -16,6 +18,7 @@
             Name = name;
             Code = code;
             LogoUrl = logoUrl;
+            RaiseDomainEvent(new TenantDomainEvent(PublicId, Code, Name));
         }
 
         public void Update(string? name,string? code ,string? logo)

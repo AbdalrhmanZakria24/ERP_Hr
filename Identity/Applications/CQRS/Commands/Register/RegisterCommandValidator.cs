@@ -32,6 +32,9 @@
                 .Equal(x=>x.password)
                 .WithMessage("Password and Confirm Password must match.");
 
+            RuleFor(c => c.code)
+                .NotEmpty();
+
         }
     }
 }

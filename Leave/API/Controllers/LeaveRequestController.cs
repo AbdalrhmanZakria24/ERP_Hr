@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Leave.API.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/Leave/[controller]")]
     [ApiController]
     [Authorize]
     public class LeaveRequestController : ApiBaseController

@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using TenantServisce.Application.DTOs.Commend;
 namespace TenantServisce.APi.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/Tenant/[controller]")]
     [ApiController]
     public class TenantController : ApiControllerBase
     {

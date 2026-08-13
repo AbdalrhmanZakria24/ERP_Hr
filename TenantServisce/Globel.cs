@@ -14,3 +14,6 @@ global using TenantServisce.APi.Exceptions;
 global using TenantServisce.Application.CQRS.Commend.DeleteTenant;
 global using TenantServisce.Applications.CQRS.Commands.CreateTenant;
 global using TenantServisce.Infrastructure.Persistence;
+global using TenantServisce.Application.Interfaces;
+global using TenantServisce.Infrastructure.Service;
+global using TenantServisce.Domain.Events;

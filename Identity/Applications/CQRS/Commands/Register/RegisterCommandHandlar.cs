@@ -10,17 +10,20 @@ namespace Identity.Applications.CQRS.Commands.Register
         private readonly ClientAppOptions _clientApp;
         private readonly ISendEmail _sendEmail;
         private readonly ILogger<RegisterCommandHandlar> _logger;
+        private readonly IUnitOfWork _unitOfWork;
 
         public RegisterCommandHandlar(
             UserManager<ApplicationUser> userManager,
             IOptions<ClientAppOptions> clientApp,
             ISendEmail sendEmail,
-            ILogger<RegisterCommandHandlar> logger)
+            ILogger<RegisterCommandHandlar> logger,
+            IUnitOfWork unitOfWork)
         {
             _userManager = userManager;
             _clientApp = clientApp.Value;
             _sendEmail = sendEmail;
             _logger = logger;
+            _unitOfWork = unitOfWork;
         }
         public async Task<ResultT<string>> Handle(RegisterCommand request, CancellationToken cancellationToken)
         {
@@ -30,14 +33,20 @@ namespace Identity.Applications.CQRS.Commands.Register
             if (checkEmail is not null)
                 return ResultT<string>.Failure(Error.AlreadyExist);
 
+            var tenant = await _unitOfWork.TenantReferenceReposatory
+                .GetOneAsync(x => x.Code == request.code);
+
+            if(tenant is  null)
+                return ResultT<string>.Failure(new Error("Register.notFoundTeantn",
+                    "Tenane not found",ErrorType.NotFound));
+
             var user = new ApplicationUser
                 (request.firstName,
                 request.middleName,
                 request.lastName,
                 request.email,
                 request.userName,
-                request.tenantId);
-
+                tenant.PublicTenantId);
             
 
             var result = await _userManager.CreateAsync(user, request.password);

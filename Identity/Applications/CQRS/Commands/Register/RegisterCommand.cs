@@ -1,6 +1,6 @@
 ﻿
 public sealed record RegisterCommand(
-    Guid tenantId,
+    string code,
     string firstName ,
     string middleName,
     string lastName,

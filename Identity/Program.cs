@@ -1,10 +1,12 @@
+using BuildingBlocks.Messaging.DependencyInjection;
 using ERP_Hr;
+using Identity.Infrastructure.Consumer;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
-using System.Text;
 using Scalar.AspNetCore;
+using System.Text;
 
 namespace Identity
 {
@@ -39,6 +41,12 @@ namespace Identity
 
             //FluentValidator
             builder.Services.AddValidatorsFromAssembly(typeof(RegisterCommandValidator).Assembly);
+
+            //RabbitMQ
+            builder.Services.AddMessaging(builder.Configuration);
+
+            //Consumer
+            builder.Services.AddHostedService<TenantServicConsumer>();
 
 
             //Identity

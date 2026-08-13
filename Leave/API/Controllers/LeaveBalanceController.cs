@@ -2,7 +2,7 @@
 
 namespace Leave.API.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/Leave/[controller]")]
     [ApiController]
     [Authorize]
     public class LeaveBalanceController : ApiBaseController

@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 namespace Employee.API.Controller
 {  
-    [Route("api/[controller]")]
+    [Route("api/Employee/[controller]")]
     [ApiController]
     [Authorize]
     public class PositionController : ApiBaseController

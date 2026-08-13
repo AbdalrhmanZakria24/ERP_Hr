@@ -4,6 +4,7 @@
     {
         public IReposatory<RefreshToken> RefreshTokenreposatory { get; }
         public IReposatory<ApplicationUserOtp> ApplicationUserOtpreposatory { get; }
+        public IReposatory<TenantReference> TenantReferenceReposatory { get; }
         public Task CommaitAsync();
         public void Dispose();
     }

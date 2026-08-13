@@ -1,7 +1,9 @@
+using BuildingBlocks.Messaging.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
 using Scalar;
 using Scalar.AspNetCore;
 using TenantServisce.Application.Behaviors;
+using TenantServisce.Application.IntegrationEvents;
 
 namespace TenantServisce
 {
@@ -22,7 +24,11 @@ namespace TenantServisce
             builder.Services.AddMediatR(cfg =>
             {
                 cfg.RegisterServicesFromAssembly(typeof(CreateTenantCommandHandler).Assembly);
+                cfg.RegisterServicesFromAssembly(typeof(TenantDomainEventHandler).Assembly);
             });
+
+            //RabbitMQ
+            builder.Services.AddMessaging(builder.Configuration);
 
             //fluent Validator
             builder.Services.AddValidatorsFromAssembly(typeof(CreateTenantCommandValidator).Assembly);

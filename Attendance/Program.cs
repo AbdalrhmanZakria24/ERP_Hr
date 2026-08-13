@@ -1,4 +1,5 @@
 using Scalar.AspNetCore;
+using BuildingBlocks.Messaging.DependencyInjection;
 namespace Attendance
 {
     public class Program
@@ -26,6 +27,9 @@ namespace Attendance
                     builder.Configuration.GetConnectionString("AttendanceConnection")
                     );
             });
+
+            //RabbitMQ
+            builder.Services.AddMessaging(builder.Configuration);
 
             //MediateR
             builder.Services.AddMediatR(cfg =>
