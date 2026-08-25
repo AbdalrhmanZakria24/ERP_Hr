@@ -2,6 +2,9 @@
   <Project Path="ApiGateway/ApiGateway.csproj" Id="16c196ed-0231-4490-b987-6175423c9709" />
   <Project Path="Attendance/Attendance.csproj" Id="82c502dc-8cfc-4e20-8086-6905e18ea6f3" />
   <Project Path="BuildingBlocks.Messaging/BuildingBlocks.Messaging.csproj" Id="1de1c984-1a4e-4ec7-8a95-5287e74a7a44" />
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
   <Project Path="Employee/Employee.csproj" Id="fff84c7b-b909-42e6-9f26-c56f93e0fea6" />
   <Project Path="ERP_Hr/ERP_Hr.csproj" />
   <Project Path="Identity/Identity.csproj" Id="a230b03d-4bb5-46ca-bef8-d23b1d098e57" />

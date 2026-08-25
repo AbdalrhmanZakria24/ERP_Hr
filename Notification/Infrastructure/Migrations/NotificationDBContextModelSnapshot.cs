@@ -147,6 +147,8 @@ namespace Notification.Migrations
 
                     b.HasIndex("TenantId", "ReceiverId", "IsRead");
 
+                    b.HasIndex("TenantId", "ReceiverId", "Type", "ReferenceId");
+
                     b.ToTable("notifications");
                 });
 #pragma warning restore 612, 618

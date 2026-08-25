@@ -1,0 +1,301 @@
+services:
+
+  # =========================
+  # API Gateway
+  # =========================
+  apigateway:
+    build:
+      context: ./ApiGateway
+      dockerfile: Dockerfile
+    image: apigateway:dev
+    container_name: apigateway
+    ports:
+      - "32794:8080"
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+      ConnectionStrings__Redis: "redis:6379"
+
+    depends_on:
+      identity:
+        condition: service_started
+      tenant:
+        condition: service_started
+      employee:
+        condition: service_started
+      attendance:
+        condition: service_started
+      leave:
+        condition: service_started
+      notification:
+        condition: service_started
+      redis:
+        condition: service_healthy
+
+
+  # =========================
+  # Identity Service
+  # =========================
+  identity:
+    build:
+      context: ./Identity
+      dockerfile: Dockerfile
+    image: identity:dev
+    container_name: identity
+    ports:
+      - "32792:8080"
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+
+      ConnectionStrings__IdentityConnection: "Server=sqlserver;Database=ERP.IdentityService;User Id=sa;Password=Bodyzakria24@;TrustServerCertificate=True;"
+
+      RabbitMQ__UserName: "guest"
+      RabbitMQ__Port: "5672"
+      RabbitMQ__Password: "guest"
+      RabbitMQ__HostName: "rabbitmq"
+      RabbitMQ__ExchangeName: "erp.events"
+      ClientApp__BaseUrl: "http://localhost:32792"
+
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+
+  # =========================
+  # Tenant Service
+  # =========================
+  tenant:
+    build:
+      context: ./TenantServisce
+      dockerfile: Dockerfile
+    image: tenantservisce:dev
+    container_name: tenant
+    ports:
+      - "32784:8080"
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+
+      ConnectionStrings__TenantConnection: "Server=sqlserver;Database=ERP.TenantService;User Id=sa;Password=Bodyzakria24@;TrustServerCertificate=True;"
+
+      RabbitMQ__UserName: "guest"
+      RabbitMQ__Port: "5672"
+      RabbitMQ__Password: "guest"
+      RabbitMQ__HostName: "rabbitmq"
+      RabbitMQ__ExchangeName: "erp.events"
+
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+
+  # =========================
+  # Employee Service
+  # =========================
+  employee:
+    build:
+      context: ./Employee
+      dockerfile: Dockerfile
+    image: employee:dev
+    container_name: employee
+    ports:
+      - "32786:8080"
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+
+      ConnectionStrings__EmployeeConnection: "Server=sqlserver;Database=ERP.EmployeeService;User Id=sa;Password=Bodyzakria24@;TrustServerCertificate=True;"
+
+      RabbitMQ__UserName: "guest"
+      RabbitMQ__Port: "5672"
+      RabbitMQ__Password: "guest"
+      RabbitMQ__HostName: "rabbitmq"
+      RabbitMQ__ExchangeName: "erp.events"
+
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+
+  # =========================
+  # Attendance Service
+  # =========================
+  attendance:
+    build:
+      context: ./Attendance
+      dockerfile: Dockerfile
+    image: attendance:dev
+    container_name: attendance
+    ports:
+      - "32788:8080"
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+
+      ConnectionStrings__AttendanceConnection: "Server=sqlserver;Database=ERP.AttendanceService;User Id=sa;Password=Bodyzakria24@;TrustServerCertificate=True;"
+
+      RabbitMQ__UserName: "guest"
+      RabbitMQ__Port: "5672"
+      RabbitMQ__Password: "guest"
+      RabbitMQ__HostName: "rabbitmq"
+      RabbitMQ__ExchangeName: "erp.events"
+
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+
+  # =========================
+  # Leave Service
+  # =========================
+  leave:
+    build:
+      context: ./Leave
+      dockerfile: Dockerfile
+    image: leave:dev
+    container_name: leave
+    ports:
+      - "32790:8080"
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+
+      ConnectionStrings__LeaveConnection: "Server=sqlserver;Database=ERP.LeaveService;User Id=sa;Password=Bodyzakria24@;TrustServerCertificate=True;"
+
+      RabbitMQ__UserName: "guest"
+      RabbitMQ__Port: "5672"
+      RabbitMQ__Password: "guest"
+      RabbitMQ__HostName: "rabbitmq"
+      RabbitMQ__ExchangeName: "erp.events"
+
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+
+  # =========================
+  # Notification Service
+  # =========================
+  notification:
+    build:
+      context: ./Notification
+      dockerfile: Dockerfile
+    image: notification:dev
+    container_name: notification
+    ports:
+      - "32782:8080"
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+
+      ConnectionStrings__NotificationConnection: "Server=sqlserver;Database=ERP.NotificationService;User Id=sa;Password=Bodyzakria24@;TrustServerCertificate=True;"
+
+      RabbitMQ__UserName: "guest"
+      RabbitMQ__Port: "5672"
+      RabbitMQ__Password: "guest"
+      RabbitMQ__HostName: "rabbitmq"
+      RabbitMQ__ExchangeName: "erp.events"
+
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+
+  # =========================
+  # SQL Server
+  # =========================
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver
+
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Bodyzakria24@"
+
+    ports:
+      - "1434:1433"
+
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'Bodyzakria24@' -C -Q 'SELECT 1' || /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P 'Bodyzakria24@' -Q 'SELECT 1'"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+
+  # =========================
+  # Redis
+  # =========================
+  redis:
+    image: redis:latest
+    container_name: redis
+    ports:
+      - "6379:6379"
+
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "redis-cli",
+          "ping"
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+
+  # =========================
+  # RabbitMQ
+  # =========================
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "rabbitmq-diagnostics",
+          "-q",
+          "ping"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+
+volumes:
+  sqlserver_data:

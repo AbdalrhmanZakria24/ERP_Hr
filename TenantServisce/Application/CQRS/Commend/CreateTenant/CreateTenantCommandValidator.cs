@@ -15,7 +15,7 @@ namespace TenantServisce.Application.CQRS.Commend.CreateTenant
                 .MaximumLength(50);
                 
             RuleFor(x => x.LogoUrl)
-                .MaximumLength(500);
+                .MaximumLength(3000);
         }
     }
 }

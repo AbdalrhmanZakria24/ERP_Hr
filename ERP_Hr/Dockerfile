@@ -13,6 +13,15 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 COPY ["ERP_Hr/ERP_Hr.csproj", "ERP_Hr/"]
+COPY ["ApiGateway/ApiGateway.csproj", "ApiGateway/"]
+COPY ["BuildingBlocks.Messaging/BuildingBlocks.Messaging.csproj", "BuildingBlocks.Messaging/"]
+COPY ["Kernel/Kernel.csproj", "Kernel/"]
+COPY ["Attendance/Attendance.csproj", "Attendance/"]
+COPY ["Employee/Employee.csproj", "Employee/"]
+COPY ["Identity/Identity.csproj", "Identity/"]
+COPY ["Leave/Leave.csproj", "Leave/"]
+COPY ["Notification/Notification.csproj", "Notification/"]
+COPY ["TenantServisce/TenantServisce.csproj", "TenantServisce/"]
 RUN dotnet restore "./ERP_Hr/ERP_Hr.csproj"
 COPY . .
 WORKDIR "/src/ERP_Hr"

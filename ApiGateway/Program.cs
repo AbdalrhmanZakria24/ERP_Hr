@@ -23,14 +23,18 @@ namespace ApiGateway
                     builder.Configuration.GetSection("ReverseProxy"))
                 .AddTransforms<CorrelationIdTransform>();
 
-            //Redis
+            // Redis
+            var redisConnection =
+                builder.Configuration.GetConnectionString("Redis")
+                ?? "redis:6379";
+
             builder.Services.AddStackExchangeRedisCache(options =>
             {
-                options.Configuration = "localhost:6379";
+                options.Configuration = redisConnection;
             });
 
             builder.Services.AddSingleton<IConnectionMultiplexer>(
-                ConnectionMultiplexer.Connect("localhost:6379"));
+                ConnectionMultiplexer.Connect(redisConnection));
 
             builder.Services.AddScoped<ICacheService, RedisCacheService>();
             builder.Services.AddScoped<IDistributedLockService, RedisDistributedLockService>();
@@ -39,12 +43,12 @@ namespace ApiGateway
             builder.Services.AddJwtAuthentication(
                 builder.Configuration);
 
-            //add cors
+            // CORS
             builder.Services.AddCors(option =>
             {
                 option.AddPolicy("FrontendPolicy", policy =>
                 {
-                    policy.WithOrigins("https://localhost:4200")
+                    policy.WithOrigins("http://localhost:4200")
                     .AllowAnyHeader()
                     .AllowAnyMethod();
                 });
@@ -53,7 +57,8 @@ namespace ApiGateway
             // Rate Limiting
             builder.Services.AddRateLimiter(options =>
             {
-                options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+                options.RejectionStatusCode =
+                    StatusCodes.Status429TooManyRequests;
 
                 options.AddPolicy("user-rate-limit", context =>
                 {
@@ -93,15 +98,16 @@ namespace ApiGateway
                 });
             });
 
-            //HttpAccessor
+            // HttpContextAccessor
             builder.Services.AddHttpContextAccessor();
 
-            //DI
+            // DI
             builder.Services.AddScoped<ICorrelationIdAccessor, CorrelationIdAccessor>();
 
             var app = builder.Build();
 
-            app.UseHttpsRedirection();
+            // HTTPS redirection is disabled for Docker internal HTTP communication.
+            // app.UseHttpsRedirection();
 
             app.UseMiddleware<CorrelationIdMiddleware>();
 
@@ -112,10 +118,11 @@ namespace ApiGateway
             app.UseRateLimiter();
 
             app.UseMiddleware<ResponseCacheMiddleware>();
+            app.UseMiddleware<AttendanceResponseCacheMiddleware>();
+            app.UseMiddleware<AttendanceInvalidationMiddleware>();
             app.UseMiddleware<CacheInvalidationMiddleware>();
 
             app.MapGet("/", () => "Hello World!");
-
 
             app.MapReverseProxy();
 

@@ -37,8 +37,8 @@ namespace Identity.Applications.CQRS.Commands.Register
                 .GetOneAsync(x => x.Code == request.code);
 
             if(tenant is  null)
-                return ResultT<string>.Failure(new Error("Register.notFoundTeantn",
-                    "Tenane not found",ErrorType.NotFound));
+                return ResultT<string>.Failure(new Error("Register.notFoundTenant",
+                    "Tenant not found",ErrorType.NotFound));
 
             var user = new ApplicationUser
                 (request.firstName,
@@ -69,7 +69,7 @@ namespace Identity.Applications.CQRS.Commands.Register
             var encodedToken = Uri.EscapeDataString(token);
 
             var confirmationLink =
-                 $"{_clientApp.BaseUrl}/api/Account/confirm-email/{user.Id}/{encodedToken}";
+                 $"{_clientApp.BaseUrl}/api/Account/Account/confirm-email/{user.Id}/{encodedToken}";
 
             try
             {
